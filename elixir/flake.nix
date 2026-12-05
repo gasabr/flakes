@@ -1,5 +1,5 @@
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
   outputs = { self, nixpkgs }:
     let
       supportedSystems = [ "aarch64-darwin" "x86_64-linux" "aarch64-linux" ];
@@ -8,7 +8,7 @@
       devShells = forAllSystems (system:
         let
           pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
-          beamPkgs = pkgs.beam.packagesWith pkgs.erlang_28;
+          beamPkgs = pkgs.beam28Packages;
         in {
           default = pkgs.mkShell {
             WALLABY_CHROMEDRIVER_PATH = "${pkgs.chromedriver}/bin/chromedriver";
